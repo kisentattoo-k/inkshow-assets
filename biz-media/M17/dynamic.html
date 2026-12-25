@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-Hant"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>M17 虚拟吉祥物品牌合作</title>
+<style>body{margin:18px auto;padding:12px;max-width:1200px;background:#111019;font:16px/1.5 system-ui;color:white}a{color:#ffc8eb}button{padding:9px;font:inherit}.frame{position:relative}picture,img{width:100%;display:block}.overlay{position:absolute;bottom:5%;left:4%;max-width:88%;background:#181021ea;border-left:5px solid #ff1296;padding:10px}.frame.wait .overlay{visibility:hidden}progress{width:100%}</style>
+<a href="index.html">返回資源圖冊</a><h1>M17 虚拟吉祥物品牌合作</h1><p>虚拟吉祥物品牌合作 · 概念時序演示</p>
+<button id="play">播放</button> <button id="pause">暫停</button> <span id="phase" aria-live="polite"></span>
+<progress id="progress" value="0" max="12"></progress>
+<div class="frame wait"><picture><source media="(max-width:650px)" srcset="effect-mobile.webp"><img src="effect-desktop.webp" alt="虚拟吉祥物品牌合作 示範效果"></picture>
+<div class="overlay"><strong>SAMPLE ADVERTISER BRAND</strong><div id="caption">虚拟吉祥物品牌合作。SAMPLE ADVERTISER BRAND。</div></div></div>
+<script>const d={"duration": 12, "flow": ["前置畫面", "投放畫面", "淡出"], "script": "虚拟吉祥物品牌合作。SAMPLE ADVERTISER BRAND。", "voice": false};const p=document.querySelector('#progress'),phase=document.querySelector('#phase'),frame=document.querySelector('.frame'),play=document.querySelector('#play'),pause=document.querySelector('#pause');let elapsed=0,then=0,timer=0;
+function tick(now){if(!then)then=now;elapsed=Math.min(d.duration,elapsed+(now-then)/1000);then=now;p.value=elapsed;let part=elapsed<1?0:elapsed>d.duration-1?2:1;phase.textContent=d.flow[part]+' · '+Math.floor(elapsed)+' / '+d.duration+' 秒';frame.classList.toggle('wait',part!==1);if(elapsed<d.duration)timer=requestAnimationFrame(tick);}
+play.onclick=()=>{cancelAnimationFrame(timer);if(elapsed>=d.duration)elapsed=0;then=0;timer=requestAnimationFrame(tick);if(d.voice&&'speechSynthesis' in window){if(speechSynthesis.paused)speechSynthesis.resume();else if(!speechSynthesis.speaking){const s=new SpeechSynthesisUtterance(d.script);s.lang='zh-CN';speechSynthesis.speak(s)}}};
+pause.onclick=()=>{cancelAnimationFrame(timer);then=0;if('speechSynthesis' in window)speechSynthesis.pause();};window.addEventListener('pagehide',()=>{if('speechSynthesis' in window)speechSynthesis.cancel();});</script></html>
